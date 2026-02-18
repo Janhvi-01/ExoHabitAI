@@ -3,6 +3,7 @@ import joblib
 from utils import validate_input, rank_exoplanets
 import os
 from flask_cors import CORS
+from flask import send_from_directory
 
 app = Flask(__name__)
 CORS(app)
@@ -19,6 +20,9 @@ def home():
         "message": "ExoHabitAI Backend API is running"
     })
 
+@app.route("/ui")
+def serve_frontend():
+    return send_from_directory("../frontend", "index.html")
 
 @app.route("/predict", methods=["POST"])
 def predict():
@@ -48,6 +52,11 @@ def rank():
     ranked = rank_exoplanets(data["planets"], model)
     return jsonify({"status": "success", "ranked_exoplanets": ranked})
 
+@app.route("/<path:path>")
+def serve_static(path):
+    return send_from_directory("../frontend", path)
+
 
 if __name__ == "__main__":
     app.run(debug=False)
+
