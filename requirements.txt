@@ -10,3 +10,4 @@ joblib
 requests
 plotly
 gunicorn
+huggingface_hub
